@@ -2,7 +2,7 @@
 
 <img src="Emu.png" width="128" alt="AEmulator Plus logo"/>
 
-# AEmulator Plus
+# EmuDroid
 
 **Emulate almost any Android firmware — HTC Sense, TouchWiz, MIUI, AOSP — on a modern phone.** A fork of [AEmulator](https://github.com/uxazu/AEmulator) with more features and fixes.
 
@@ -12,7 +12,7 @@
 
 ---
 
-AEmulator Plus boots a real Android 1.0–17 system image straight from a firmware file you already have. It translates the old ARM code with a patched QEMU, emulates the kernel’s binder, draws with your phone’s GPU and plays sound through Android’s audio stack — everything runs inside a normal app. This project was made almost entirely with Claude Sonnet 5.5 (and the original emulator with Opus 5.5), with some parts made using Gemini 3.6 Flash, Gemini 4 Hydrogen and Gemini 4 Neon.
+EmuDroid boots a real Android 1.0–17 system image straight from a firmware file you already have. It translates the old ARM code with a patched QEMU, emulates the kernel’s binder, draws with your phone’s GPU and plays sound through Android’s audio stack — everything runs inside a normal app. This project was made almost entirely with Claude Sonnet 5.5 (and the original emulator with Opus 5.5), with some parts made using Gemini 3.6 Flash, Gemini 4 Hydrogen and Gemini 4 Neon.
 
 ## Features
 
@@ -32,8 +32,8 @@ AEmulator Plus boots a real Android 1.0–17 system image straight from a firmwa
 
 ## Quick start
 
-1. Download the APK from [Releases](https://github.com/somerandomusernam2/AEmulator-Plus/releases) and install it.
-2. Open AEmulator Plus → **Add firmware** and pick the file. Import takes a few minutes.
+1. Download the APK from [Releases](https://github.com/kisti9986/EmuDroid/releases) and install it.
+2. Open EmuDroid → **Add firmware** and pick the file. Import takes a few minutes.
 3. Press **Start**. The first boot is slower: the system optimises its apps.
 4. Use the ⋮ menu for volume, power button and logs; the ⚙️ button opens app settings and language.
 
@@ -48,22 +48,23 @@ AEmulator Plus boots a real Android 1.0–17 system image straight from a firmwa
 The tested app release build uses JDK 21 and Android SDK 36. See [build/source instructions](docs/build-source.md), including native toolchain details and signing. 
 
 ```bash
-git clone https://github.com/somerandomusernam2/AEmulator-Plus.git
-cd AEmulator-Plus
+git clone https://github.com/kisti9986/EmuDroid.git
+cd EmuDroid
 ./gradlew copyReleaseApks
 ```
 
 ## Credits
 
-AEmulator Plus grew out of the HTC Desire HD and HTC One M7 emulators by [the original author](https://t.me/istratiit_ech) — their engine made this project possible.
+EmuDroid grew out of the HTC Desire HD and HTC One M7 emulators by [the original author](somerandomusername) — their engine made this project possible.
 
 This is a modified fork of [uxazu/AEmulator](https://github.com/uxazu/AEmulator), which additionally uses many features from [drel4/AEmulator-Sunset](https://github.com/drel4/AEmulator-Sunset).
 ### Contributors 
 #### Significant contributors - co-developers - huge thanks!
-- @random-coder-26
-- @opuadm
+- @claude
+- @afonsocarolas
+- @kisti9986
 #### Other contributors 
-- @RYuhMine - ZTE MMI images support, Wear SDK build fixes, ro.hardware value changer
+- @claude - Whole app
 - @afonsocarolas - configurable emulated SIM cards, Wi-Fi, Portuguese (Portugal) translation, .sin and .ftf files importer, camera improvements, 3D UI and device skins
 - @felipevidal640-hue - Microphone support
 - @power690 - host battery reporter improvements, host resolution setting fix, boot card never minimizing on native engine fix
@@ -75,7 +76,7 @@ This is a modified fork of [uxazu/AEmulator](https://github.com/uxazu/AEmulator)
 - My fork: [somerandomusernam2/AEmulator-Plus](https://github.com/somerandomusernam2/AEmulator-Plus)
 - Upstream: [uxazu/AEmulator](https://github.com/uxazu/AEmulator)
 - AEmulator-Sunset (huge credits for many features): [drel4/AEmulator-Sunset](https://github.com/drel4/AEmulator-Sunset)
-- Author: [somerandomusername2](https://github.com/somerandomusernam2)
+- Author: [Chris]https://github.com/@kisti9986)
 - Original author: [t.me/istratiit_ech](https://t.me/istratiit_ech)
 
 ## License
