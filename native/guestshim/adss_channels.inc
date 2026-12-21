@@ -1,2 +1,0 @@
-    "ProxyControlChannel",
-    "ExceptionReporterChannel",
