@@ -19,7 +19,7 @@ jobs:
       - name: Build debug and public beta
         run: |
           echo 'android.buildTypes.getByName("release").signingConfig = android.signingConfigs.getByName("debug")' >> app/build.gradle.kts
-          bash gradlew assembleDebug assembleRelease -x lintVitalRelease
+          bash gradlew assembleDebug assembleRelease
           cp app/build/outputs/apk/release/*.apk sun-valley-beta.apk
       - uses: actions/upload-artifact@v4
         with:
