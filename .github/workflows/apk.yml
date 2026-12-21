@@ -5,27 +5,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Use the ae icon if uploaded
+      - name: Make it EmuDroid
         run: |
-          if [ -f sun-valley-icon.png ]; then
-            mkdir -p app/src/main/res/drawable-nodpi
-            cp sun-valley-icon.png app/src/main/res/drawable-nodpi/sv_icon.png
-            sed -i 's|@mipmap/ic_launcher|@drawable/sv_icon|g' app/src/main/AndroidManifest.xml
-          fi
+          test -f Emu.png || { echo "Upload Emu.png to the main folder first"; exit 1; }
+          mkdir -p app/src/main/res/drawable-nodpi
+          cp Emu.png app/src/main/res/drawable-nodpi/emudroid.png
+          sed -i 's#@mipmap/ic_launcher#@drawable/emudroid#g' app/src/main/AndroidManifest.xml
+          perl -pi -e 's/AEmulator(?: Sun Valley| Plus)?(?![A-Za-z]| folder)/EmuDroid/g unless /<!--/' app/src/main/res/values*/strings*.xml
+          U=app/src/main/java/app/aemu/ui
+          sed -i 's/Text("AEmulator Plus"/Text("EmuDroid"/' $U/ExperimentalFeatures.kt
+          sed -i 's/Chris!/EmuDroid by Chris!/; s/You found the Sun Valley. The sun never sets on this emulator./You found the secret. Droids never sleep./' $U/SunValleyExtras.kt
+          sed -i 's/(4\.dp)/(14.dp)/g; s/(8\.dp)/(24.dp)/g' $U/Theme.kt
+          printf '\n## EmuDroid\nRenamed and restyled fork of AEmulator Plus. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.\n' >> NOTICE.md
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - name: Build debug and public beta
+      - name: Build
         run: |
           echo 'android.buildTypes.getByName("release").signingConfig = android.signingConfigs.getByName("debug")' >> app/build.gradle.kts
           bash gradlew assembleDebug assembleRelease
-          cp app/build/outputs/apk/release/*.apk sun-valley-beta.apk
+          cp app/build/outputs/apk/release/*.apk EmuDroid-beta.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: sun-valley-beta
-          path: sun-valley-beta.apk
+          name: EmuDroid-beta
+          path: EmuDroid-beta.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: sun-valley-apk
+          name: EmuDroid-debug
           path: app/build/outputs/apk/debug/*.apk
