@@ -1,0 +1,37 @@
+name: APK
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore the source
+        run: |
+          if [ ! -d app ]; then
+            git checkout be052f3 -- app native tools .gitignore .gitattributes
+            git show df129d7:sun-valley.patch | git apply --index --exclude=NOTICE.md
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Restore app source with Sun Valley changes" -m "Co-authored-by: Claude <noreply@anthropic.com>"
+            git push
+          fi
+      - name: Use the ae icon if uploaded
+        run: |
+          if [ -f sun-valley-icon.png ]; then
+            mkdir -p app/src/main/res/drawable-nodpi
+            cp sun-valley-icon.png app/src/main/res/drawable-nodpi/sv_icon.png
+            sed -i 's|@mipmap/ic_launcher|@drawable/sv_icon|g' app/src/main/AndroidManifest.xml
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: bash gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sun-valley-apk
+          path: app/build/outputs/apk/**/*.apk
