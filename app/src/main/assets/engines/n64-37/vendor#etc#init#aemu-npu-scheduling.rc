@@ -1,4 +1,0 @@
-service aemu-npu-scheduling /vendor/bin/hw/aemu-npu-scheduling
-    class hal
-    user system
-    group system
